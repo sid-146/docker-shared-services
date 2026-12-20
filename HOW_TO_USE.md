@@ -80,6 +80,7 @@ All orchestration is handled through `manage.ps1` (PowerShell on Windows) or `ma
 | **Prometheus**         | `http://curio-prometheus:9090`                   | `0.0.0.0:9090`           | `http://<WIFI_IP>:9090`                          |
 | **Grafana**            | `http://curio-grafana:3000`                      | `0.0.0.0:3002`           | `http://<WIFI_IP>:3002`                          |
 | **Redis** _(Catalog)_  | `redis:6379`                                     | `0.0.0.0:6379`           | `<WIFI_IP>:6379`                                 |
+| **SeaweedFS** _(Catalog)_ | `http://seaweed:8333` (S3) / `8888` (Filer) / `9333` (Master) | `0.0.0.0:8333` / `8889` / `9333` / `8080` | `http://<WIFI_IP>:8889` (Filer UI) / `9333` (Master) |
 | **Milvus** _(Catalog)_ | `milvus-standalone:19530`                        | `0.0.0.0:19530` / `9091` | Distributed vector database                      |
 | **Attu** _(Catalog)_   | `http://attu:3000`                               | `0.0.0.0:3000`           | `http://<WIFI_IP>:3000`                          |
 

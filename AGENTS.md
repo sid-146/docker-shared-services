@@ -109,6 +109,8 @@ When configuring environment variables in client projects, use this exact map:
 | **Prometheus** | `http://curio-prometheus:9090` | `http://localhost:9090` | Metrics scraper endpoint |
 | **Grafana** | `http://curio-grafana:3000` | `http://localhost:3002` | Metrics dashboard |
 | **Redis** | `redis:6379` | `localhost:6379` | `REDIS_URL=redis://<host>:6379/0` |
+| **SeaweedFS (S3)** | `http://seaweed:8333` | `http://localhost:8333` | `S3_ENDPOINT=http://<host>:8333`<br/>`AWS_ENDPOINT_URL=http://<host>:8333` |
+| **SeaweedFS (Filer / Master)** | `http://seaweed:8888` / `9333` | `http://localhost:8889` / `9333` | Filer UI (`8889` host -> `8888` container) & Master API (`9333`) |
 
 ---
 
@@ -269,6 +271,7 @@ d:\GitHub_Clones\docker-shared-services/
 │
 ├── catalog/                      # Modular service definitions (one folder per service)
 │   ├── redis/compose.yaml
+│   ├── seaweed/compose.yaml      # SeaweedFS (Master, Volume, Filer, S3)
 │   ├── qdrant/compose.yaml
 │   ├── dockge/compose.yaml
 │   └── curio/compose.yaml        # Curio Prometheus + Grafana stack

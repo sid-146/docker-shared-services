@@ -1,0 +1,37 @@
+services:
+  seaweed:
+    image: chrislusf/seaweedfs:latest
+    container_name: seaweed-main
+    restart: unless-stopped
+    profiles: ["seaweed", "storage", "all"]
+    command: ["server", "-filer", "-s3", "-ip=seaweed", "-ip.bind=0.0.0.0", "-master.telemetry=false"]
+    ports:
+      - "0.0.0.0:${SEAWEED_MASTER_PORT:-9333}:9333"
+      - "0.0.0.0:${SEAWEED_MASTER_GRPC_PORT:-19333}:19333"
+      - "0.0.0.0:${SEAWEED_VOLUME_PORT:-8080}:8080"
+      - "0.0.0.0:${SEAWEED_VOLUME_GRPC_PORT:-18080}:18080"
+      - "0.0.0.0:${SEAWEED_FILER_PORT:-8889}:8888"
+      - "0.0.0.0:${SEAWEED_FILER_GRPC_PORT:-18888}:18888"
+      - "0.0.0.0:${SEAWEED_S3_PORT:-8333}:8333"
+    volumes:
+      - seaweed_data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:9333/cluster/status"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      shared-infra-net:
+        aliases:
+          - seaweed
+          - seaweed-main
+          - seaweedfs
+
+volumes:
+  seaweed_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${VOLUMES_ROOT:-D:/docker-images/volumes}/seaweed_data

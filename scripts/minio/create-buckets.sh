@@ -11,6 +11,7 @@ echo "Creating core shared buckets..."
 mc mb -p minio/mlflow || true
 mc mb -p minio/milvus || true
 mc mb -p minio/langfuse || true
+mc mb -p minio/rag-practice || true
 
 echo "Verifying buckets..."
 mc ls minio

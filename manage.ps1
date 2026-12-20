@@ -33,7 +33,7 @@ if (-not (Test-Path $EnvPath) -and (Test-Path (Join-Path $ScriptDir ".env.exampl
 function Get-Registry {
     if (-not (Test-Path $RegistryPath)) {
         @{
-            available_services = @("postgres", "litellm", "ollama", "minio", "qdrant", "langfuse", "redis", "prometheus", "grafana")
+            available_services = @("postgres", "litellm", "ollama", "minio", "qdrant", "langfuse", "redis", "prometheus", "grafana", "seaweed")
             projects = @{}
             active_projects = @()
             standalone_services = @()
@@ -93,7 +93,7 @@ function Reconcile-Containers($requiredServices) {
     & docker compose @profileArgs up -d --remove-orphans
 
     # Check for idle services that can be stopped
-    $allKnown = @("postgres", "litellm", "ollama", "minio", "milvus-standalone", "milvus-etcd", "attu", "langfuse", "redis", "qdrant", "dockge", "prometheus", "grafana")
+    $allKnown = @("postgres", "litellm", "ollama", "minio", "milvus-standalone", "milvus-etcd", "attu", "langfuse", "redis", "qdrant", "dockge", "prometheus", "grafana", "seaweed")
     $runningServices = @(docker compose ps --services --filter "status=running")
     foreach ($svc in $allKnown) {
         $baseName = $svc -replace "-etcd|-standalone|-db|-postgres", ""

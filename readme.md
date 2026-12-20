@@ -20,6 +20,7 @@ A self-hosted, modular **Local Private Cloud / Internal Developer Platform (IDP)
 | **Prometheus**    | `curio-prometheus:9090`   | `0.0.0.0:9090`                      | Time-series metrics collection                                                                            |
 | **Grafana**       | `curio-grafana:3000`      | `0.0.0.0:3002`                      | Metrics visualization dashboard                                                                           |
 | **Redis**         | `redis:6379`              | `0.0.0.0:6379`                      | In-memory cache & message broker (protected mode disabled for LAN access)                                 |
+| **SeaweedFS**     | `http://seaweed:8333`     | `0.0.0.0:8333` (S3) / `8889` (Filer) / `9333` (Master) / `8080` (Volume) | Distributed blob/object store with S3 gateway & Filer UI |
 
 ---
 
@@ -77,6 +78,7 @@ This command:
 ### Pre-built Service Catalog:
 
 - `redis` — In-memory caching, message queues, and pub/sub.
+- `seaweed` — Fast distributed object & blob store with S3 gateway, Filer UI, Master, and Volume server.
 - `milvus` — High-performance distributed vector database with Attu Web UI.
 - `dockge` — Web UI for viewing and managing Docker stacks.
 - `templates/new-service` — Boilerplate for authoring any custom service.
@@ -139,6 +141,7 @@ docker-shared-services/
 │
 ├── catalog/                      # Plug-and-play service recipes
 │   ├── redis/
+│   ├── seaweed/
 │   ├── milvus/
 │   └── dockge/
 │

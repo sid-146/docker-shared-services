@@ -8,7 +8,8 @@
                                "langfuse",
                                "redis",
                                "prometheus",
-                               "grafana"
+                               "grafana",
+                               "seaweed"
                            ],
     "projects":  {
                      "doc-agent":  [
@@ -30,10 +31,15 @@
                                ],
                      "folioman":  [
                                       "postgres"
-                                  ]
+                                  ],
+                     "rag-practice":  [
+                                          "postgres",
+                                          "qdrant",
+                                          "minio"
+                                      ]
                  },
     "active_projects":  [
-
+                            "rag-practice"
                         ],
     "standalone_services":  [
                                 "postgres"
