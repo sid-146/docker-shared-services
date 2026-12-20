@@ -81,7 +81,7 @@ services:
 
   minio:
     container_name: minio-main
-    image: minio/minio:RELEASE.2024-12-18T13-15-44Z
+    image: pgsty/minio:latest
     restart: unless-stopped
     profiles: ["minio", "core", "all"]
     env_file: .env
@@ -103,7 +103,7 @@ services:
       - shared-infra-net
 
   minio-create-bucket:
-    image: minio/mc
+    image: pgsty/mc:latest
     container_name: minio-create-bucket-main
     profiles: ["minio", "core", "all"]
     depends_on:
